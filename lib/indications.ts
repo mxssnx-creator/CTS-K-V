@@ -155,7 +155,7 @@ export class IndicationEngine {
     // covers the previously-uncovered 2.25..3.0 SL band where wide-stop
     // / illiquid-pair / news-volatility setups end up sitting, while
     // still giving the strategy fan-out enough granularity inside the
-    // tight band. The 250-position cap below remains in force.
+    // tight band.
     for (let tpFactor = 2; tpFactor <= 22; tpFactor++) {
       for (let slRatio = 0.25; slRatio <= 3.0 + 1e-9; slRatio += 0.25) {
         positions.push(
@@ -185,7 +185,7 @@ export class IndicationEngine {
       }
     }
 
-    return positions.slice(0, 250)
+    return positions
   }
 
   private createPseudoPosition(
